@@ -87,7 +87,7 @@ export function computeInsta(instaParam: string | null | undefined): {
   if (!instaParam || !instaParam.trim() || instaParam.trim() === "yourinsta") {
     return {
       insta: "yourinsta",
-      instaUrl: "https://instagram.com",
+      instaUrl: siteConfig.instagramUrl || "https://instagram.com/yourgym",
       hasCustomInsta: false,
     };
   }
@@ -252,7 +252,7 @@ const defaultValues: DemoData = {
   whatsappNumber: DEFAULT_PHONE_LINK_DIGITS,
   hasCustomPhone: false,
   insta: "yourinsta",
-  instaUrl: "https://instagram.com",
+  instaUrl: siteConfig.instagramUrl || "https://instagram.com/yourgym",
   hasCustomInsta: false,
   color: "",
   email: "hello@yourgym.com",

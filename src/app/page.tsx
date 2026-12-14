@@ -1,6 +1,7 @@
 import { HeroSection } from "@/components/home/HeroSection";
 import { StatsStrip } from "@/components/home/StatsStrip";
 import { AboutSection } from "@/components/home/AboutSection";
+import { GymTourSection } from "@/components/home/GymTourSection";
 import { MarqueeDivider } from "@/components/home/MarqueeDivider";
 import { ProgramsSection } from "@/components/home/ProgramsSection";
 import { CoachesSection } from "@/components/home/CoachesSection";
@@ -26,7 +27,10 @@ export default function HomePage() {
       {/* 4. MARQUEE DIVIDER */}
       {sections.showMarquee && <MarqueeDivider />}
 
-      {/* 5. PROGRAMS (#programs) */}
+      {/* 5. INSIDE THE GYM TOUR (#gym-tour) */}
+      {sections.showGymTour !== false && <GymTourSection />}
+
+      {/* 6. PROGRAMS (#programs) */}
       {sections.showPrograms && <ProgramsSection />}
 
       {/* 6. COACHES (#coaches) */}

@@ -9,6 +9,9 @@ import {
   FAQ,
   ComparisonFeature,
   GalleryItem,
+  CommunityPhoto,
+  GymTourCategory,
+  GymTourItem,
 } from "./specialty.gym.config";
 import { themes, ThemeTokens } from "./themes";
 
@@ -22,6 +25,9 @@ export type {
   FAQ,
   ComparisonFeature,
   GalleryItem,
+  CommunityPhoto,
+  GymTourCategory,
+  GymTourItem,
   ThemeTokens,
 };
 
@@ -48,6 +54,9 @@ function buildNavLinks(sections: GymConfig["sections"]): NavLinkItem[] {
 
   if (sections.showAbout) {
     links.push({ label: "ABOUT", href: "#about", targetId: "about" });
+  }
+  if (sections.showGymTour !== false) {
+    links.push({ label: "GYM TOUR", href: "#gym-tour", targetId: "gym-tour" });
   }
   if (sections.showPrograms) {
     links.push({ label: "PROGRAMS", href: "#programs", targetId: "programs" });
@@ -117,6 +126,20 @@ function buildStatsArray(stats: GymConfig["stats"]): StatItem[] {
 
 const activeTheme: ThemeTokens = themes[gymConfig.theme] || themes.volt;
 
+const activeCurrency = gymConfig.currency || {
+  symbol: "₹",
+  code: "INR",
+  locale: "en-IN",
+};
+
+export function formatPrice(amount: number): string {
+  const rounded = Math.round(amount);
+  const formatted = new Intl.NumberFormat(activeCurrency.locale, {
+    maximumFractionDigits: 0,
+  }).format(rounded);
+  return `${activeCurrency.symbol}${formatted}`;
+}
+
 export const siteConfig = {
   // Gym identity
   name: gymConfig.name,
@@ -172,11 +195,15 @@ export const siteConfig = {
   },
 
   // Socials
+  instagramUrl: gymConfig.socials?.instagram || "https://instagram.com/yourgym",
   socials: [
     ...(gymConfig.socials?.instagram ? [{ name: "Instagram", url: gymConfig.socials.instagram }] : []),
     ...(gymConfig.socials?.youtube ? [{ name: "YouTube", url: gymConfig.socials.youtube }] : []),
     ...(gymConfig.socials?.facebook ? [{ name: "Facebook", url: gymConfig.socials.facebook }] : []),
   ],
+
+  // Currency
+  currency: activeCurrency,
 
   // Coaching & staff
   headCoach: gymConfig.headCoach,
@@ -192,6 +219,10 @@ export const siteConfig = {
   reviews: specialtyConfig.reviews,
   faqs: specialtyConfig.faqs,
   gallery: specialtyConfig.gallery,
+  communityPhotos: specialtyConfig.communityPhotos,
+  gymTourCategories: specialtyConfig.gymTourCategories,
+  gymTour: specialtyConfig.gymTour,
+  gymTourVideoUrl: gymConfig.gymTourVideoUrl || "",
   whyUs: specialtyConfig.whyUs,
   howItWorks: specialtyConfig.howItWorks,
   images: specialtyConfig.images,

@@ -9,7 +9,7 @@ import { Footer } from "@/components/Footer";
 import { FreePassModal } from "@/components/FreePassModal";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
 import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
-import { siteConfig } from "@/config/site";
+import { siteConfig, formatPrice } from "@/config/site";
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
@@ -163,7 +163,16 @@ export default function RootLayout({
     url: siteConfig.domain,
     telephone: siteConfig.phoneRaw,
     email: siteConfig.email,
-    priceRange: "$$",
+    priceRange: siteConfig.plans.length
+      ? `${formatPrice(Math.min(...siteConfig.plans.map((p) => p.monthlyPrice)))} - ${formatPrice(Math.max(...siteConfig.plans.map((p) => p.monthlyPrice)))}`
+      : `${siteConfig.currency.symbol}${siteConfig.currency.symbol}`,
+    makesOffer: siteConfig.plans.map((plan) => ({
+      "@type": "Offer",
+      name: `${plan.name} Membership`,
+      description: plan.description,
+      price: plan.monthlyPrice,
+      priceCurrency: siteConfig.currency.code,
+    })),
     address: {
       "@type": "PostalAddress",
       streetAddress: siteConfig.address.street,

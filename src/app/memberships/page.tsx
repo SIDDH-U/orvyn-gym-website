@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, X as XIcon, Plus, Minus, Star, Crown, Dumbbell, ArrowRight, ShieldCheck } from "lucide-react";
-import { siteConfig, Plan } from "@/config/site";
+import { siteConfig, Plan, formatPrice } from "@/config/site";
 import { useModal } from "@/context/ModalContext";
 import { FinalCtaSection } from "@/components/home/FinalCtaSection";
 
@@ -128,7 +128,7 @@ export default function MembershipsPage() {
 
                     <div className="mt-5 flex items-baseline gap-1">
                       <span className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
-                        ${price}
+                        {formatPrice(price)}
                       </span>
                       <span className="text-xs font-semibold text-[#A1A5AD] uppercase tracking-wide">
                         {plan.period}

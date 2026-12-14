@@ -69,10 +69,21 @@ export interface GymConfig {
   // Active theme preset ("volt" | "ember" | "crimson" | "ice")
   theme: ThemeName;
 
+  // Currency formatting for pricing display
+  currency?: {
+    symbol: string;
+    code: string;
+    locale: string;
+  };
+
+  // Optional video tour URL for "Inside the Gym" lightbox (hidden when empty)
+  gymTourVideoUrl?: string;
+
   // Granular section display toggles
   sections: {
     showStats: boolean;
     showAbout: boolean;
+    showGymTour: boolean;
     showMarquee: boolean;
     showPrograms: boolean;
     showCoaches: boolean;
@@ -132,10 +143,18 @@ export const gymConfig: GymConfig = {
   },
 
   socials: {
-    instagram: "https://instagram.com",
+    instagram: "https://instagram.com/yourgym",
     facebook: "https://facebook.com",
     youtube: "https://youtube.com",
   },
+
+  currency: {
+    symbol: "₹",
+    code: "INR",
+    locale: "en-IN",
+  },
+
+  gymTourVideoUrl: "",
 
   headCoach: {
     name: "Alex Vance",
@@ -203,6 +222,7 @@ export const gymConfig: GymConfig = {
   sections: {
     showStats: true,
     showAbout: true,
+    showGymTour: true,
     showMarquee: true,
     showPrograms: true,
     showCoaches: true,

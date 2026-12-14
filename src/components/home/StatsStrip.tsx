@@ -1,114 +1,168 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from "react";
-import { Users, Clock, Dumbbell } from "lucide-react";
-import { motion, useInView } from "framer-motion";
+import { Users, Clock, Dumbbell, UsersRound } from "lucide-react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { siteConfig } from "@/config/site";
-import { SampleBadge } from "@/components/ui/SampleBadge";
 
-function CountUp({ target, suffix = "" }: { target: number; suffix?: string }) {
+function CountUp({
+  target,
+  active,
+  reducedMotion,
+}: {
+  target: number;
+  active: boolean;
+  reducedMotion: boolean;
+}) {
   const [count, setCount] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
+  const hasAnimatedRef = useRef(false);
 
   useEffect(() => {
-    if (!isInView) return;
-    let start = 0;
+    if (reducedMotion || !active || hasAnimatedRef.current) return;
+    hasAnimatedRef.current = true;
+
     const duration = 1200;
-    const stepTime = 25;
-    const steps = duration / stepTime;
-    const increment = target / steps;
+    const startTime = performance.now();
+    let rafId = 0;
 
-    const timer = setInterval(() => {
-      start += increment;
-      if (start >= target) {
-        setCount(target);
-        clearInterval(timer);
-      } else {
-        setCount(Math.floor(start));
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3); // cubic ease-out
+      setCount(Math.round(target * eased));
+
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick);
       }
-    }, stepTime);
+    };
 
-    return () => clearInterval(timer);
-  }, [isInView, target]);
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [active, target, reducedMotion]);
 
-  return (
-    <span ref={ref}>
-      {count}
-      {suffix}
-    </span>
-  );
+  return <>{reducedMotion ? target : count}</>;
+}
+
+function renderStatValue(
+  stat: { value: string; numeric?: number; suffix?: string },
+  active: boolean,
+  reducedMotion: boolean
+) {
+  if (typeof stat.numeric === "number") {
+    return (
+      <>
+        <span className="text-white">
+          <CountUp target={stat.numeric} active={active} reducedMotion={reducedMotion} />
+        </span>
+        {stat.suffix && (
+          <span className="text-[var(--color-accent,#E4FF1A)]">{stat.suffix}</span>
+        )}
+      </>
+    );
+  }
+
+  const plusMatch = stat.value.match(/^(.*?)(\+)$/);
+  if (plusMatch) {
+    return (
+      <>
+        <span className="text-white">{plusMatch[1]}</span>
+        <span className="text-[var(--color-accent,#E4FF1A)]">{plusMatch[2]}</span>
+      </>
+    );
+  }
+
+  return <span className="text-white">{stat.value}</span>;
 }
 
 export function StatsStrip() {
-  const icons = [
-    <Users key="users" className="h-5 w-5 text-[var(--color-accent,#E4FF1A)] stroke-[1.5]" />,
-    <Clock key="clock" className="h-5 w-5 text-[var(--color-accent,#E4FF1A)] stroke-[1.5]" />,
-    <Dumbbell key="dumbbell" className="h-5 w-5 text-[var(--color-accent,#E4FF1A)] stroke-[1.5]" />,
-  ];
+  const barRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(barRef, { once: true, amount: 0.25 });
+  const shouldReduceMotion = useReducedMotion() ?? false;
 
-  if (!siteConfig.sections.showStats || siteConfig.stats.length === 0) {
+  const stats = siteConfig.stats.slice(0, 4);
+
+  if (!siteConfig.sections.showStats || stats.length === 0) {
     return null;
   }
 
-  const gridColsClass =
-    siteConfig.stats.length === 1
-      ? "grid-cols-1"
-      : siteConfig.stats.length === 2
-      ? "grid-cols-2"
-      : "grid-cols-3";
+  const icons = [
+    <Users key="coaches" className="h-4 w-4 text-[var(--color-accent,#E4FF1A)] stroke-[1.75]" />,
+    <Clock key="clock" className="h-4 w-4 text-[var(--color-accent,#E4FF1A)] stroke-[1.75]" />,
+    <Dumbbell key="machines" className="h-4 w-4 text-[var(--color-accent,#E4FF1A)] stroke-[1.75]" />,
+    <UsersRound key="members" className="h-4 w-4 text-[var(--color-accent,#E4FF1A)] stroke-[1.75]" />,
+  ];
+
+  // Mobile 2x2 cross-shaped hairline dividers; sm+ single row vertical hairline dividers
+  const getCellDividerClass = (idx: number) => {
+    if (stats.length === 4) {
+      const mobileBorders =
+        idx === 0
+          ? "border-r border-b"
+          : idx === 1
+          ? "border-b"
+          : idx === 2
+          ? "border-r"
+          : "";
+      const desktopBorders =
+        idx < stats.length - 1 ? "sm:border-b-0 sm:border-r" : "sm:border-b-0 sm:border-r-0";
+      return `${mobileBorders} ${desktopBorders} border-white/10`;
+    }
+    return idx < stats.length - 1 ? "border-r border-white/10" : "";
+  };
 
   return (
-    <section className="relative w-full py-6 md:py-10 bg-[#0B0C0E]">
+    <section className="relative w-full py-7 md:py-12 bg-[#0B0C0E]">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-10">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          ref={barRef}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="relative rounded-[20px] border border-white/10 bg-[#15171B] p-4 sm:p-6 shadow-xl"
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="rounded-[24px] sm:rounded-full border border-white/10 bg-[rgba(11,12,14,0.92)] backdrop-blur-xl shadow-2xl overflow-hidden"
         >
-          {siteConfig.sampleMode && (
-            <div className="absolute top-2 right-3 z-10">
-              <SampleBadge />
-            </div>
-          )}
-
-          <div className={`grid ${gridColsClass} divide-x divide-white/10`}>
-            {siteConfig.stats.map((stat, idx) => (
+          <div
+            className={`grid ${
+              stats.length === 1
+                ? "grid-cols-1"
+                : stats.length === 2
+                ? "grid-cols-2"
+                : stats.length === 3
+                ? "grid-cols-3"
+                : "grid-cols-2 sm:grid-cols-4"
+            }`}
+          >
+            {stats.map((stat, idx) => (
               <div
                 key={stat.label}
-                className="flex flex-col items-center sm:items-start text-center sm:text-left px-2 sm:px-6 first:pl-0 last:pr-0"
+                className={`group flex items-center justify-center gap-2.5 lg:gap-3 py-3 px-2.5 sm:py-3.5 sm:px-3 md:px-4 lg:px-5 ${getCellDividerClass(
+                  idx
+                )}`}
               >
-                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-2.5 sm:gap-4">
-                  {/* Icon */}
-                  <div className="hidden xs:flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border border-[var(--color-accent,#E4FF1A)]/20 bg-[var(--color-accent,#E4FF1A)]/10">
-                    {icons[idx % icons.length]}
-                  </div>
+                {/* Accent-tinted circle icon (hidden below 480px) */}
+                <div className="hidden [@media(min-width:480px)]:flex h-8 w-8 lg:h-9 lg:w-9 shrink-0 items-center justify-center rounded-full border border-[var(--color-accent,#E4FF1A)]/20 bg-[var(--color-accent,#E4FF1A)]/10">
+                  {icons[idx % icons.length]}
+                </div>
 
-                  {/* Content */}
-                  <div>
-                    <h3 className="font-display text-lg xs:text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white leading-none">
-                      {stat.numeric ? (
-                        <CountUp target={stat.numeric} suffix={stat.suffix} />
-                      ) : (
-                        stat.value
-                      )}
-                    </h3>
-                    {/* Mobile: number + label only */}
-                    <p className="mt-1 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white">
-                      {stat.label}
-                    </p>
-                    {/* Desktop only caption */}
-                    <p className="mt-0.5 hidden md:block text-xs text-[#A1A5AD] leading-relaxed">
-                      {stat.caption}
-                    </p>
+                {/* Number + Compact Label */}
+                <div className="min-w-0 text-center [@media(min-width:480px)]:text-left">
+                  <div className="font-display text-xl sm:text-[22px] lg:text-[26px] font-extrabold tracking-tight leading-none whitespace-nowrap transition-all duration-300 group-hover:drop-shadow-[0_0_12px_var(--color-glow,rgba(228,255,26,0.45))]">
+                    {renderStatValue(stat, isInView, shouldReduceMotion)}
                   </div>
+                  <p className="mt-1 text-[10px] lg:text-[11px] font-semibold uppercase tracking-[0.12em] text-[#A1A5AD] whitespace-nowrap truncate">
+                    {stat.label}
+                  </p>
                 </div>
               </div>
             ))}
           </div>
         </motion.div>
+
+        {siteConfig.sampleMode && (
+          <p className="mt-2 pr-2 sm:pr-5 text-right text-[11px] font-medium tracking-wide text-[#A1A5AD]/60 select-none">
+            Sample figures
+          </p>
+        )}
       </div>
     </section>
   );

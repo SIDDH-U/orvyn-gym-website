@@ -4,38 +4,18 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ArrowRight, MessageSquare } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { useModal } from "@/context/ModalContext";
 import { useDemo } from "@/context/DemoContext";
 import { GymLogo } from "@/components/ui/GymLogo";
-
-function InstagramIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-    </svg>
-  );
-}
-
-function YoutubeIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
-      <polygon points="10 15 15 12 10 9 10 15" fill="currentColor" />
-    </svg>
-  );
-}
-
-function FacebookIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-    </svg>
-  );
-}
+import {
+  InstagramOutlineIcon,
+  YoutubeOutlineIcon,
+  FacebookOutlineIcon,
+  WhatsAppOutlineIcon,
+  SOCIAL_BUTTON_CLASS,
+} from "@/components/ui/SocialIcons";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -250,10 +230,10 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="fixed inset-0 z-50 flex flex-col justify-between bg-[#0B0C0E] px-6 py-8 text-white lg:hidden overflow-y-auto"
+            className="fixed inset-0 z-50 flex flex-col justify-between bg-[#0B0C0E] px-6 pt-5 pb-[max(20px,env(safe-area-inset-bottom))] text-white lg:hidden overflow-y-auto"
           >
             {/* Top Bar inside overlay */}
-            <div className="flex items-center justify-between border-b border-white/10 pb-5">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
               <Link
                 href={demo.getInternalHref("/")}
                 onClick={(e) => {
@@ -278,8 +258,8 @@ export function Navbar() {
               </button>
             </div>
 
-            {/* Staggered Numbered Nav Links (01 to 06) */}
-            <nav className="flex flex-col gap-4 sm:gap-5 py-6" aria-label="Mobile Navigation">
+            {/* Staggered Numbered Nav Links */}
+            <nav className="flex flex-col gap-2 sm:gap-4 py-3" aria-label="Mobile Navigation">
               {navLinks.map((link, idx) => {
                 const num = String(idx + 1).padStart(2, "0");
                 const isActive =
@@ -296,13 +276,13 @@ export function Navbar() {
                     <Link
                       href={demo.getInternalHref(link.href)}
                       onClick={(e) => handleNavClick(e, link)}
-                      className="group flex items-baseline gap-4 py-1.5"
+                      className="group flex items-baseline gap-4 py-1"
                     >
                       <span className="text-xs font-mono font-bold text-[var(--color-accent,#E4FF1A)]">
                         {num}
                       </span>
                       <span
-                        className={`font-display text-3xl sm:text-4xl font-extrabold tracking-tight uppercase transition-colors ${
+                        className={`font-display text-2xl sm:text-4xl font-extrabold tracking-tight uppercase transition-colors ${
                           isActive ? "text-[var(--color-accent,#E4FF1A)]" : "text-white/85 group-hover:text-white"
                         }`}
                       >
@@ -319,7 +299,7 @@ export function Navbar() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.25, duration: 0.3 }}
-              className="space-y-4 pt-5 border-t border-white/10"
+              className="space-y-3 pt-4 border-t border-white/10"
             >
               <button
                 onClick={() => {
@@ -342,43 +322,43 @@ export function Navbar() {
                 </a>
               </div>
 
-              {/* Socials Row */}
-              <div className="flex items-center justify-center gap-4 pt-2">
+              {/* Socials Row: Uniform 44px buttons & 20px outline glyphs */}
+              <div className="flex items-center justify-center gap-3 pt-1">
                 <a
                   href={demo.instaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-300 hover:text-[var(--color-accent,#E4FF1A)]"
+                  className={SOCIAL_BUTTON_CLASS}
                   aria-label={`Instagram: @${demo.insta}`}
                 >
-                  <InstagramIcon className="h-4 w-4" />
+                  <InstagramOutlineIcon className="h-5 w-5" />
                 </a>
                 <a
-                  href="https://youtube.com"
+                  href={siteConfig.gym.socials?.youtube || "https://youtube.com"}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-300 hover:text-[var(--color-accent,#E4FF1A)]"
+                  className={SOCIAL_BUTTON_CLASS}
                   aria-label="YouTube"
                 >
-                  <YoutubeIcon className="h-4 w-4" />
+                  <YoutubeOutlineIcon className="h-5 w-5" />
                 </a>
                 <a
-                  href="https://facebook.com"
+                  href={siteConfig.gym.socials?.facebook || "https://facebook.com"}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-300 hover:text-[var(--color-accent,#E4FF1A)]"
+                  className={SOCIAL_BUTTON_CLASS}
                   aria-label="Facebook"
                 >
-                  <FacebookIcon className="h-4 w-4" />
+                  <FacebookOutlineIcon className="h-5 w-5" />
                 </a>
                 <a
                   href={`https://wa.me/${demo.whatsappNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#25D366]/40 bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-black"
+                  className={SOCIAL_BUTTON_CLASS}
                   aria-label="WhatsApp"
                 >
-                  <MessageSquare className="h-4 w-4" />
+                  <WhatsAppOutlineIcon className="h-5 w-5" />
                 </a>
               </div>
             </motion.div>

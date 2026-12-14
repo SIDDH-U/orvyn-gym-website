@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { Check, ArrowRight, Star, Crown, Dumbbell, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { siteConfig, Plan } from "@/config/site";
+import { siteConfig, Plan, formatPrice } from "@/config/site";
 import { useModal } from "@/context/ModalContext";
 import { useDemo } from "@/context/DemoContext";
 
@@ -208,7 +208,7 @@ export function MembershipsSection() {
                   {/* Price */}
                   <div className="mt-5 flex items-baseline gap-1">
                     <span className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
-                      ${price}
+                      {formatPrice(price)}
                     </span>
                     <span className="text-xs font-semibold text-[#A1A5AD] uppercase tracking-wide">
                       {plan.period}
@@ -326,7 +326,7 @@ export function MembershipsSection() {
                       animate={{ opacity: 1, y: 0 }}
                       className="font-display text-4xl font-extrabold tracking-tight text-white"
                     >
-                      ${billingCycle === "yearly" ? currentMobilePlan.yearlyPrice : currentMobilePlan.monthlyPrice}
+                      {formatPrice(billingCycle === "yearly" ? currentMobilePlan.yearlyPrice : currentMobilePlan.monthlyPrice)}
                     </motion.span>
                     <span className="text-xs font-semibold text-[#A1A5AD] uppercase tracking-wide">
                       {currentMobilePlan.period}

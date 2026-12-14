@@ -58,6 +58,29 @@ export interface GalleryItem {
   category?: string;
 }
 
+export interface CommunityPhoto {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+export type GymTourCategory =
+  | "Training Floor"
+  | "Cardio"
+  | "Strength Zone"
+  | "Studio"
+  | "Locker & Recovery";
+
+export interface GymTourItem {
+  id: string;
+  category: GymTourCategory;
+  zone: string;
+  caption: string;
+  alt: string;
+  image: string;
+}
+
 export interface SpecialtyConfig {
   specialtyName: string; // e.g. "Strength & Performance", "CrossFit", "Yoga", "Boxing"
   heroHeadlineDefault: {
@@ -73,6 +96,9 @@ export interface SpecialtyConfig {
   reviews: Review[];
   faqs: FAQ[];
   gallery: GalleryItem[];
+  communityPhotos: CommunityPhoto[];
+  gymTourCategories: GymTourCategory[];
+  gymTour: GymTourItem[];
   whyUs: Array<{ title: string; description: string; icon?: string }>;
   howItWorks: Array<{ step: string; title: string; description: string }>;
   images: {
@@ -176,8 +202,8 @@ export const specialtyConfig: SpecialtyConfig = {
     {
       id: "basic",
       name: "BASIC",
-      monthlyPrice: 49,
-      yearlyPrice: 39,
+      monthlyPrice: 1499,
+      yearlyPrice: 1199,
       period: "/month",
       description: "Essential training floor access for the self-driven athlete.",
       popular: false,
@@ -192,8 +218,8 @@ export const specialtyConfig: SpecialtyConfig = {
     {
       id: "pro",
       name: "PRO",
-      monthlyPrice: 79,
-      yearlyPrice: 63,
+      monthlyPrice: 2499,
+      yearlyPrice: 1999,
       period: "/month",
       description: "Our flagship all-inclusive membership designed for consistent results.",
       popular: true,
@@ -210,8 +236,8 @@ export const specialtyConfig: SpecialtyConfig = {
     {
       id: "elite",
       name: "ELITE",
-      monthlyPrice: 129,
-      yearlyPrice: 103,
+      monthlyPrice: 3999,
+      yearlyPrice: 3199,
       period: "/month",
       description: "Full-spectrum athlete development with direct 1-on-1 coaching.",
       popular: false,
@@ -332,6 +358,98 @@ export const specialtyConfig: SpecialtyConfig = {
     { id: "g2", title: "Assault Bikes & Rowers", image: "/images/program-cardio.jpg" },
     { id: "g3", title: "Turf Agility Area", image: "/images/program-classes.jpg" },
     { id: "g4", title: "1-on-1 Coaching Session", image: "/images/program-pt.jpg" },
+  ],
+
+  communityPhotos: [
+    {
+      id: "comm-1",
+      src: "/images/about-community.jpg",
+      alt: "Members completing a high-energy group workout on the training floor",
+      caption: "Group Workout",
+    },
+    {
+      id: "comm-2",
+      src: "/images/cta-group.jpg",
+      alt: "Training partners sharing a post-set high-five",
+      caption: "Team Energy",
+    },
+    {
+      id: "comm-3",
+      src: "/images/program-pt.jpg",
+      alt: "Coach guiding a member through strength technique",
+      caption: "Coach With Member",
+    },
+    {
+      id: "comm-4",
+      src: "/images/about-circle.jpg",
+      alt: "Athletes doing partner stretching and mobility work",
+      caption: "Partner Stretching",
+    },
+    {
+      id: "comm-5",
+      src: "/images/program-classes.jpg",
+      alt: "Members training together in a conditioning group class",
+      caption: "Group Class",
+    },
+  ],
+
+  gymTourCategories: [
+    "Training Floor",
+    "Cardio",
+    "Strength Zone",
+    "Studio",
+    "Locker & Recovery",
+  ],
+
+  gymTour: [
+    {
+      id: "tour-1",
+      category: "Training Floor",
+      zone: "Main Training Floor",
+      caption: "Open-plan performance deck with competition racks and shock-absorbent flooring.",
+      alt: "Main training floor with power racks and spacious lifting lanes",
+      image: "/images/hero-desktop.jpg",
+    },
+    {
+      id: "tour-2",
+      category: "Training Floor",
+      zone: "Functional Turf Zone",
+      caption: "Dedicated sprint turf, sled lanes, kettlebells, and plyometric rigs.",
+      alt: "Functional turf training lane for sled pushes and conditioning",
+      image: "/images/program-classes.jpg",
+    },
+    {
+      id: "tour-3",
+      category: "Cardio",
+      zone: "Metabolic Cardio Deck",
+      caption: "Curve treadmills, Concept2 rowers, and assault bikes built for peak output.",
+      alt: "Cardio zone equipped with rowers, bikes, and treadmills",
+      image: "/images/program-cardio.jpg",
+    },
+    {
+      id: "tour-4",
+      category: "Strength Zone",
+      zone: "Strength & Free Weights",
+      caption: "Calibrated steel plates, Olympic lifting platforms, and dumbbells up to 60 kg.",
+      alt: "Strength zone with Olympic barbells, plates, and dumbbell racks",
+      image: "/images/program-strength.jpg",
+    },
+    {
+      id: "tour-5",
+      category: "Studio",
+      zone: "Conditioning Studio",
+      caption: "High-energy studio space engineered for group classes and mobility sessions.",
+      alt: "Group fitness and conditioning studio space",
+      image: "/images/program-group.jpg",
+    },
+    {
+      id: "tour-6",
+      category: "Locker & Recovery",
+      zone: "Locker & Recovery Suite",
+      caption: "Private rain showers, digital lockers, and dedicated post-workout recovery area.",
+      alt: "Modern locker and recovery lounge area",
+      image: "/images/program-pt.jpg",
+    },
   ],
 
   whyUs: [
