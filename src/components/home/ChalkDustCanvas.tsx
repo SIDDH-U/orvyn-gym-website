@@ -168,8 +168,8 @@ export function ChalkDustCanvas() {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.scale(dpr, dpr);
 
-      // Particle counts: 30 on desktop, 16 on mobile
-      const targetCount = isMobile ? 16 : 30;
+      // Particle counts: 30 on desktop, capped at 20 on mobile
+      const targetCount = isMobile ? 18 : 30;
       particles = Array.from({ length: targetCount }, () => createParticle(true));
     };
 

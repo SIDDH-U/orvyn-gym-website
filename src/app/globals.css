@@ -21,7 +21,8 @@
    Accessible contrast tokens for backgrounds, cards, CTA text, glow and sweep
    ========================================================================= */
 
-:root, [data-theme="volt"] {
+:root,
+[data-theme="volt"] {
   --demo-h: 0px;
   --color-background: #0B0C0E;
   --color-surface: #15171B;
@@ -113,6 +114,7 @@ body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -134,8 +136,13 @@ body {
 
 /* Marquee Animation */
 @keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .animate-marquee {
@@ -149,17 +156,21 @@ body {
     opacity: 0;
     animation-timing-function: ease-in-out;
   }
+
   1.5% {
     opacity: 1;
   }
+
   24% {
     opacity: 1;
   }
+
   25.7% {
     transform: skewX(-20deg) translateX(380%);
     opacity: 0;
     animation-timing-function: step-end;
   }
+
   100% {
     transform: skewX(-20deg) translateX(380%);
     opacity: 0;
@@ -181,14 +192,12 @@ body {
   width: 35%;
   height: 150%;
   pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--sweep-accent, rgba(228, 255, 26, 0.10)) 25%,
-    var(--sweep-core, rgba(255, 255, 230, 0.14)) 50%,
-    var(--sweep-accent, rgba(228, 255, 26, 0.10)) 75%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      transparent 0%,
+      var(--sweep-accent, rgba(228, 255, 26, 0.10)) 25%,
+      var(--sweep-core, rgba(255, 255, 230, 0.14)) 50%,
+      var(--sweep-accent, rgba(228, 255, 26, 0.10)) 75%,
+      transparent 100%);
   mix-blend-mode: screen;
   will-change: transform;
   animation: heroLightSweep 7s infinite 2s;
@@ -202,19 +211,168 @@ body {
   }
 }
 
-/* Mobile: Visible over top ~55% of image, fades out before headline zone */
+/* Mobile: Visible over top ~58% of image, fades out smoothly */
 @media (max-width: 767px) {
   .hero-sweep-container {
-    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 45%, transparent 58%, transparent 100%);
-    mask-image: linear-gradient(to bottom, black 0%, black 45%, transparent 58%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 42%, transparent 60%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 0%, black 42%, transparent 60%, transparent 100%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .hero-sweep-container,
   .hero-sweep-element {
     display: none !important;
     animation: none !important;
+  }
+
+  .hero-cta-shine,
+  .hero-ken-burns,
+  .hero-chip-drift,
+  .hero-dot-pulse,
+  .hero-chevron-float {
+    animation: none !important;
+  }
+}
+
+/* Hero CTA subtle shine sweep (~4s) */
+@keyframes heroCtaShine {
+  0% {
+    transform: translateX(-180%) skewX(-22deg);
+    opacity: 0;
+  }
+
+  6% {
+    opacity: 0.65;
+  }
+
+  24% {
+    transform: translateX(280%) skewX(-22deg);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateX(280%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.hero-cta-shine {
+  animation: heroCtaShine 4.2s ease-in-out infinite 1.4s;
+  will-change: transform, opacity;
+}
+
+/* Hero Ken Burns slow zoom (scale 1 -> 1.06 over ~20s, alternate direction) */
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.hero-ken-burns {
+  animation: heroKenBurns 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Hero floating glass chip drift (~8s loop, translateY 3px) */
+@keyframes heroChipDrift {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.hero-chip-drift {
+  animation: heroChipDrift 8s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Hero pulsing live dot */
+@keyframes heroDotPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+
+  70%,
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.hero-dot-pulse {
+  animation: heroDotPulse 2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Hero scroll chevron float */
+@keyframes heroChevronFloat {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.hero-chevron-float {
+  animation: heroChevronFloat 1.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Responsive Hero Image Focal Point */
+.hero-bg-img {
+  object-position: var(--hero-focus-mobile, 50% 34%);
+}
+
+@media (min-width: 768px) {
+  .hero-bg-img {
+    object-position: var(--hero-focus-desktop, 68% 0%);
+  }
+}
+
+/* Pause Ken Burns zoom & light sweep when hero is out of view or tab is hidden */
+.hero-animations-paused .hero-ken-burns,
+.hero-animations-paused .hero-sweep-element {
+  animation-play-state: paused;
+}
+
+/* Hero frosted-glass floating chips */
+.hero-glass-chip {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.03)), rgba(10, 10, 12, 0.28);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+  backdrop-filter: blur(8px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  padding: 0.38rem 0.7rem;
+}
+
+@media (min-width: 768px) {
+  .hero-glass-chip {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    padding: 0.5rem 1rem;
   }
 }
 
@@ -223,7 +381,10 @@ body {
   .animate-marquee {
     animation: none !important;
   }
-  *, ::before, ::after {
+
+  *,
+  ::before,
+  ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

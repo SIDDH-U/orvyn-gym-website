@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { getImageProps } from "next/image";
 import { Barlow_Condensed, Inter } from "next/font/google";
 import "./globals.css";
 import { ModalProvider } from "@/context/ModalContext";
@@ -197,6 +198,28 @@ export default function RootLayout({
     ],
   };
 
+  const {
+    props: { srcSet: desktopHeroSrcSet },
+  } = getImageProps({
+    alt: siteConfig.hero.alt,
+    width: 1920,
+    height: 1080,
+    quality: 75,
+    sizes: "100vw",
+    src: siteConfig.hero.image,
+  });
+
+  const {
+    props: { srcSet: mobileHeroSrcSet },
+  } = getImageProps({
+    alt: siteConfig.hero.alt,
+    width: 900,
+    height: 1080,
+    quality: 75,
+    sizes: "100vw",
+    src: siteConfig.hero.imageMobile || siteConfig.hero.image,
+  });
+
   return (
     <html
       lang="en"
@@ -205,6 +228,22 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <link
+          rel="preload"
+          as="image"
+          imageSrcSet={desktopHeroSrcSet}
+          imageSizes="100vw"
+          media="(min-width: 768px)"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          imageSrcSet={mobileHeroSrcSet}
+          imageSizes="100vw"
+          media="(max-width: 767px)"
+          fetchPriority="high"
+        />
         <script
           id="demo-init"
           dangerouslySetInnerHTML={{ __html: demoInitScript }}

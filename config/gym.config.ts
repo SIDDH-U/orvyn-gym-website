@@ -1,5 +1,45 @@
 import { ThemeName } from "./themes";
 
+export interface HeroChipPosition {
+  x: number; // % of photo width
+  y: number; // % of photo height
+  align?: "left" | "center" | "right";
+}
+
+export interface HeroDesktopChipAnchor {
+  anchor: "navbar-right-eyebrow" | "stats-right" | "photo";
+  x?: number; // % of photo width (0-100) when anchor === "photo"
+  y?: number; // % of photo height (0-100) when anchor === "photo"
+  align?: "left" | "center" | "right";
+  gapPx?: number;
+  minGapPx?: number;
+}
+
+export interface HeroConfig {
+  image: string;
+  imageMobile?: string;
+  alt: string;
+  focalPoint: {
+    desktop: string;
+    mobile: string;
+  };
+  chips: {
+    desktop: {
+      live: HeroDesktopChipAnchor;
+      rating: HeroDesktopChipAnchor;
+    };
+    mobile: {
+      live: HeroChipPosition;
+      rating: HeroChipPosition;
+    };
+  };
+}
+
+export interface HeroChipsConfig {
+  liveMessages: string[];
+  ratingText: string;
+}
+
 export interface GymConfig {
   // Brand identity
   name: string;
@@ -9,13 +49,16 @@ export interface GymConfig {
   logoImage?: string; // Optional path to custom logo image, otherwise auto-text logo is generated
   logoSubtitle?: string; // Optional subtitle rendered under/with auto logo
 
-  // Hero section text composition
+  // Hero section text composition & media
   heroBadge: string;
   heroHeadline: {
     line1: string; // Top line (white on desktop & mobile)
     line2: string; // Bottom line (accent neon lime on desktop & mobile)
   };
   heroSubtext: string;
+  heroCtaText: string;
+  heroChips: HeroChipsConfig;
+  hero: HeroConfig;
 
   // Contact & communications
   phone: string; // Display format, e.g. "Your Phone No."
@@ -120,6 +163,34 @@ export const gymConfig: GymConfig = {
     line2: "LIVE STRONGER.",
   },
   heroSubtext: "A premium gym for people who want more from themselves.",
+  heroCtaText: "START FREE TRIAL",
+  heroChips: {
+    liveMessages: [
+      "LIVE NOW · 18 training",
+      "NEXT CLASS · HIIT 6:00 PM",
+      "OPEN TILL 11PM",
+    ],
+    ratingText: "4.9 · 500+ REVIEWS",
+  },
+  hero: {
+    image: "/images/hero-desktop.jpg",
+    imageMobile: "/images/hero-mobile.webp",
+    alt: "Gym floor with a sharp heavy dumbbell rack in the foreground and an athlete training on the right",
+    focalPoint: {
+      desktop: "68% 0%",
+      mobile: "50% 34%",
+    },
+    chips: {
+      desktop: {
+        live: { anchor: "photo", x: 78.2, y: 28.5, align: "left" },
+        rating: { anchor: "photo", x: 62, y: 53.6, align: "center" },
+      },
+      mobile: {
+        live: { x: 4, y: 27, align: "left" },
+        rating: { x: 96, y: 35, align: "right" },
+      },
+    },
+  },
 
   phone: "Your Phone No.",
   phoneRaw: "918080076322",

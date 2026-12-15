@@ -111,7 +111,7 @@ export function StatsStrip() {
   };
 
   return (
-    <section className="relative w-full py-7 md:py-12 bg-[#0B0C0E]">
+    <section className="hidden md:block relative w-full py-7 md:py-12 bg-[#0B0C0E]">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-10">
         <motion.div
           ref={barRef}

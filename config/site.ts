@@ -1,4 +1,11 @@
-import { gymConfig, GymConfig } from "./gym.config";
+import {
+  gymConfig,
+  GymConfig,
+  HeroConfig,
+  HeroChipsConfig,
+  HeroChipPosition,
+  HeroDesktopChipAnchor,
+} from "./gym.config";
 import {
   specialtyConfig,
   SpecialtyConfig,
@@ -17,6 +24,10 @@ import { themes, ThemeTokens } from "./themes";
 
 export type {
   GymConfig,
+  HeroConfig,
+  HeroChipsConfig,
+  HeroChipPosition,
+  HeroDesktopChipAnchor,
   SpecialtyConfig,
   Plan,
   Program,
@@ -154,11 +165,14 @@ export const siteConfig = {
   heroBadge: gymConfig.heroBadge,
   heroHeadline: gymConfig.heroHeadline,
   heroSubtext: gymConfig.heroSubtext,
+  heroCtaText: gymConfig.heroCtaText,
+  heroChips: gymConfig.heroChips,
   hero: {
+    ...gymConfig.hero,
     video: "",
     heroFocus: {
-      desktop: "center 30%",
-      mobile: "top center",
+      desktop: gymConfig.hero.focalPoint.desktop,
+      mobile: gymConfig.hero.focalPoint.mobile,
     },
     effects: {
       chalk: true,
